@@ -58,6 +58,7 @@ public class MixinRenderManager {
     }
 
     if (!hypixel$isEnabled()) {
+      returnable.cancel();
       return;
     }
 
