@@ -1,5 +1,7 @@
 package de.funboyy.addon.hypixel.v1_8_9.mixins;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import de.funboyy.addon.hypixel.api.Hypixel;
 import de.funboyy.addon.hypixel.api.legacy.LegacyEntity;
 import de.funboyy.addon.hypixel.core.HypixelAddon;
@@ -15,34 +17,25 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(RenderManager.class)
 public class MixinRenderManager {
 
-  @Unique
-  private boolean hypixel$hitBox;
-
   @Shadow
   private boolean renderOutlines;
 
-  @Shadow
-  private boolean debugBoundingBox;
-
-  @Inject(
+  @WrapOperation(
       method = "doRenderEntity",
-      at = @At("HEAD")
+      at = @At(
+          value = "INVOKE",
+          target = "Lnet/minecraft/client/renderer/entity/RenderManager;renderDebugBoundingBox(Lnet/minecraft/entity/Entity;DDDFF)V"
+      ),
+      order = 500
   )
-  private void hypixel$disableHitBox(final CallbackInfoReturnable<Boolean> returnable) {
-    if (this.renderOutlines) {
-      this.hypixel$hitBox = this.debugBoundingBox;
-      this.debugBoundingBox = false;
-    }
-  }
+  private void hypixel$fixHitBoxGlow(final RenderManager manager, final Entity entity, final double x,
+      final double y, final double z, final float entityYaw, final float partialTicks, final Operation<Void> original) {
 
-  @Inject(
-      method = "doRenderEntity",
-      at = @At("RETURN")
-  )
-  private void hypixel$restoreHitBox(final CallbackInfoReturnable<Boolean> returnable) {
     if (this.renderOutlines) {
-      this.debugBoundingBox = this.hypixel$hitBox;
+      return;
     }
+
+    original.call(manager, entity, x, y, z, entityYaw, partialTicks);
   }
 
   @Inject(
