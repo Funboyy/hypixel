@@ -33,20 +33,19 @@ public class MixinRenderGlobal {
       cancellable = true
   )
   public void hypixel$byPassChecks(final CallbackInfoReturnable<Boolean> returnable) {
-    if (!this.hypixel$isEnabled()) {
+    if (this.hypixel$isDisabled()) {
       return;
     }
 
     returnable.setReturnValue(this.entityOutlineFramebuffer != null
         && this.entityOutlineShader != null && this.mc.thePlayer != null);
-    returnable.cancel();
   }
 
   @Unique
-  private boolean hypixel$isEnabled() {
+  private boolean hypixel$isDisabled() {
     final Hypixel hypixel = HypixelAddon.get();
 
-    return hypixel.isEnabled() && hypixel.configuration().glowing().get();
+    return !hypixel.isEnabled() || !hypixel.configuration().glowing().get();
   }
 
 }

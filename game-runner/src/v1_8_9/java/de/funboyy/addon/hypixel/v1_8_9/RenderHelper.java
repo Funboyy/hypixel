@@ -18,12 +18,11 @@ public class RenderHelper {
     GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
   }
 
-  public static boolean disableBrightness() {
+  public static void disableBrightness() {
     GlStateManager.disableLighting();
     GlStateManager.setActiveTexture(OpenGlHelper.lightmapTexUnit);
     GlStateManager.disableTexture2D();
     GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
-    return true;
   }
 
   public static void enableOutlineMode(final int color) {
