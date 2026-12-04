@@ -38,11 +38,13 @@ public class MixinRenderGlobalVanilla {
       return value;
     }
 
-    return entity.isInRangeToRender3d(x, y, z)
+    final boolean shouldGlow = entity.isInRangeToRender3d(x, y, z)
         && (entity.ignoreFrustumCheck
         || camera.isBoundingBoxInFrustum(entity.getEntityBoundingBox())
         || entity.riddenByEntity == this.mc.thePlayer)
         && (entity instanceof LegacyEntity legacyEntity && legacyEntity.isGlowing());
+
+    return shouldGlow || value;
   }
 
   @Unique
