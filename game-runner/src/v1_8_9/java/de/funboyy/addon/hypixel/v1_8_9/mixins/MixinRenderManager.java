@@ -35,40 +35,4 @@ public class MixinRenderManager {
     original.call(manager, entity, x, y, z, entityYaw, partialTicks);
   }
 
-  @WrapOperation(
-      method = "renderEntitySimple",
-      at = @At(
-          value = "INVOKE",
-          target = "Lnet/minecraft/client/renderer/entity/RenderManager;renderEntityStatic(Lnet/minecraft/entity/Entity;FZ)Z"
-      )
-  )
-  private boolean murder$checkGlowing(final RenderManager manager, final Entity entity,
-      final float partialTicks, final boolean debugBoundingBox, final Operation<Boolean> original) {
-
-    if (!this.renderOutlines) {
-      return original.call(manager, entity, partialTicks, debugBoundingBox);
-    }
-
-    if (this.hypixel$isDisabled()) {
-      return false;
-    }
-
-    if (!(entity instanceof LegacyEntity legacyEntity)) {
-      return false;
-    }
-
-    if (!legacyEntity.isGlowing()) {
-      return false;
-    }
-
-    return original.call(manager, entity, partialTicks, debugBoundingBox);
-  }
-
-  @Unique
-  private boolean hypixel$isDisabled() {
-    final Hypixel hypixel = HypixelAddon.get();
-
-    return !hypixel.isEnabled() || !hypixel.configuration().glowing().get();
-  }
-
 }

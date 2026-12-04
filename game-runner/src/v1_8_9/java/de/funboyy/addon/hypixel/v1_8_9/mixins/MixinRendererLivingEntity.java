@@ -87,7 +87,7 @@ public abstract class MixinRendererLivingEntity<T extends EntityLivingBase> {
       at = @At("HEAD"),
       cancellable = true
   )
-  private void advanced$betterGlowingColor(final CallbackInfo callbackInfo) {
+  private void hypixel$disableGlowingColor(final CallbackInfo callbackInfo) {
     if (this.hypixel$isDisabled()) {
       return;
     }
