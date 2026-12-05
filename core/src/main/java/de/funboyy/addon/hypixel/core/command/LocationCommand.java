@@ -52,4 +52,5 @@ public class LocationCommand extends Command {
     this.hypixel.displayChatMessage(message);
     return true;
   }
+
 }

@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderGlobal;
 import net.minecraft.client.renderer.culling.ICamera;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -38,13 +39,17 @@ public class MixinRenderGlobalVanilla {
       return value;
     }
 
-    final boolean shouldGlow = entity.isInRangeToRender3d(x, y, z)
+    if (entity.isInRangeToRender3d(x, y, z)
         && (entity.ignoreFrustumCheck
         || camera.isBoundingBoxInFrustum(entity.getEntityBoundingBox())
         || entity.riddenByEntity == this.mc.thePlayer)
-        && (entity instanceof LegacyEntity legacyEntity && legacyEntity.isGlowing());
+        && (entity instanceof LegacyEntity legacyEntity && legacyEntity.isGlowing())) {
 
-    return shouldGlow || value;
+      return true;
+    }
+
+    return value && (!(entity instanceof EntityPlayer)
+        || this.mc.gameSettings.keyBindSpectatorOutlines.isKeyDown());
   }
 
   @Unique
